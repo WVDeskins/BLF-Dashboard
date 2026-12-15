@@ -1,0 +1,133 @@
+/*
+  Scoped Tailwind for the settings modal. Preflight is skipped so the existing
+  inline-styled prototype pages are not affected; the modal and its portaled
+  popovers opt in to a small reset through the .settings-app class instead.
+*/
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+
+@theme {
+  --font-sans: Inter, Helvetica, Arial, sans-serif;
+
+  --color-brand-100: #e6f1d9;
+  --color-brand-200: #cde4b3;
+  --color-brand-300: #b4d68d;
+  --color-brand-400: #9bc967;
+  --color-brand-500: #82bb41;
+  --color-brand-600: #689634;
+  --color-brand-700: #4e7027;
+  --color-brand-800: #344b1a;
+  --color-brand-900: #1a250d;
+
+  --color-neutral-50: #f2f2f2;
+  --color-neutral-100: #e5e5e5;
+  --color-neutral-200: #cccccc;
+  --color-neutral-300: #b2b2b2;
+  --color-neutral-400: #999999;
+  --color-neutral-450: #8c8c8c;
+  --color-neutral-500: #808080;
+  --color-neutral-600: #666666;
+  --color-neutral-700: #4d4d4d;
+  --color-neutral-750: #404040;
+  --color-neutral-800: #333333;
+  --color-neutral-850: #262626;
+  --color-neutral-900: #1c1c1c;
+  --color-neutral-950: #161616;
+  --color-neutral-1000: #0f0f0f;
+
+  --color-red-300: #e87e7e;
+  --color-red-400: #e15353;
+  --color-red-500: #d92828;
+  --color-red-600: #ae2020;
+  --color-red-900: #2b0808;
+  --color-yellow-500: #ffc836;
+
+  --color-divider: #333333;
+  --color-paper: #1c1c1c;
+  --color-app: #161616;
+  --color-text-secondary: #999999;
+
+  --radius-ui: 10px;
+}
+
+@layer base {
+  .settings-app,
+  .settings-app *,
+  .settings-app *::before,
+  .settings-app *::after {
+    box-sizing: border-box;
+    border: 0 solid #333333;
+  }
+  .settings-app {
+    font-family: Inter, Helvetica, Arial, sans-serif;
+    font-size: 14px;
+    line-height: 20px;
+    color: #ffffff;
+    -webkit-font-smoothing: antialiased;
+  }
+  .settings-app :is(h1, h2, h3, h4, p, ul, ol, dl, dd, figure, form, fieldset) {
+    margin: 0;
+  }
+  .settings-app :is(h1, h2, h3, h4) {
+    font-size: inherit;
+    font-weight: inherit;
+  }
+  .settings-app :is(ul, ol) {
+    padding: 0;
+    list-style: none;
+  }
+  .settings-app :is(button, input, select, textarea) {
+    font: inherit;
+    color: inherit;
+    letter-spacing: inherit;
+    margin: 0;
+  }
+  .settings-app button {
+    background: transparent;
+    padding: 0;
+    cursor: pointer;
+    text-align: left;
+  }
+  .settings-app button:disabled {
+    cursor: not-allowed;
+  }
+  .settings-app :is(svg, img, canvas) {
+    display: block;
+  }
+  .settings-app table {
+    border-collapse: collapse;
+    border-spacing: 0;
+    text-indent: 0;
+  }
+  .settings-app :is(th, td) {
+    padding: 0;
+    text-align: left;
+    font-weight: inherit;
+  }
+  .settings-app a {
+    color: #b4d68d;
+    text-underline-offset: 3px;
+  }
+  .settings-app a:hover {
+    color: #cde4b3;
+  }
+  .settings-app input::placeholder {
+    color: #8c8c8c;
+    opacity: 1;
+  }
+  .settings-app :is(button, a, input, [role='menuitem'], [role='option'], [role='radio'], [role='checkbox']):focus-visible {
+    outline: 2px solid #b4d68d;
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .settings-app,
+  .settings-app *,
+  .settings-app *::before,
+  .settings-app *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

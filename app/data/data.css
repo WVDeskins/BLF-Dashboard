@@ -1,0 +1,104 @@
+/*
+  Scoped Tailwind for the Data area. Preflight is intentionally skipped so the
+  existing inline-styled prototype pages at "/" are not affected.
+*/
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+
+@theme {
+  --color-n1000: #0f0f0f;
+  --color-n950: #161616;
+  --color-n900: #1c1c1c;
+  --color-n850: #262626;
+  --color-n800: #333333;
+  --color-n750: #404040;
+  --color-n650: #595959;
+  --color-n600: #666666;
+  --color-n400: #999999;
+  --color-n300: #b2b2b2;
+  --color-brand: #82bb41;
+  --color-brand-400: #9bc967;
+  --color-red-300: #e87e7e;
+  --font-sans: Inter, Helvetica, Arial, sans-serif;
+}
+
+@layer base {
+  .data-app {
+    font-family: Inter, Helvetica, Arial, sans-serif;
+    font-size: 14px;
+    line-height: 20px;
+    color: #ffffff;
+    -webkit-font-smoothing: antialiased;
+  }
+  .data-app :is(h1, h2, h3, p, ul, ol, dl, dd, figure) {
+    margin: 0;
+  }
+  .data-app :is(ul, ol) {
+    padding: 0;
+    list-style: none;
+  }
+  .data-app a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .data-app button {
+    background: transparent;
+    border: 0;
+    padding: 0;
+    color: inherit;
+    cursor: pointer;
+    text-align: left;
+  }
+  .data-app button:disabled {
+    cursor: not-allowed;
+  }
+  .data-app input {
+    font: inherit;
+    color: inherit;
+  }
+  .data-app table {
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+  .data-app th {
+    font-weight: inherit;
+    text-align: left;
+    padding: 0;
+  }
+  .data-app td {
+    padding: 0;
+  }
+}
+
+.data-app :is(button, a, input:not([type='search']), [tabindex]):focus-visible {
+  outline: 2px solid #82bb41;
+  outline-offset: 1px;
+}
+
+.data-app ul[role='listbox'][tabindex]:focus-visible {
+  outline: none;
+}
+.data-app .ui-field:focus-within {
+  outline: 2px solid #82bb41;
+  outline-offset: 1px;
+}
+.data-app .ui-field input::-webkit-search-cancel-button,
+.data-app .ui-field input::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+}
+.data-app .ui-field input {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .data-app *,
+  .data-app *::before,
+  .data-app *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
